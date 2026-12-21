@@ -6,10 +6,11 @@ app = Flask(__name__)
 
 @app.route("/", methods=["GET", "POST"])
 def home():
+
     question = ""
 
     if request.method == "POST":
-        question = request.form.get("question", "")
+        question = request.form.get("question", "").strip()
 
     return render_template("index.html", question=question)
 

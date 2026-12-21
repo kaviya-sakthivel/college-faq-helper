@@ -1,37 +1,59 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>College FAQ Helper</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
-    <main>
-        <h1>College FAQ Helper</h1>
+    <div class="main-container">
 
-        <form method="post">
-            <label for="question">Your question</label>
+        <h1>🎓 College FAQ Helper 💛</h1>
+
+        <p class="subtitle">
+            Have a question? We're here to help!
+        </p>
+
+        <form method="POST" action="/">
 
             <input
+                type="text"
                 id="question"
                 name="question"
+                placeholder="Type your question here..."
                 value="{{ question }}"
+                required
                 autofocus
+                autocomplete="off"
             >
 
-            <button type="submit">Ask</button>
+            <button type="submit" class="ask-card">
+
+                <div class="image-area">
+                    <img
+                        src="{{ url_for('static', filename='images/faq-illustration.png') }}"
+                        alt="College FAQ illustration"
+                    >
+                </div>
+
+                <span class="ask-text">ASK</span>
+
+            </button>
+
         </form>
 
         {% if question %}
-        <section class="reply">
+        <div class="reply-box">
+            <h3>Your Question</h3>
             <p>You asked: {{ question }}</p>
-        </section>
+        </div>
         {% endif %}
 
-    </main>
+    </div>
 </body>
 </html>
